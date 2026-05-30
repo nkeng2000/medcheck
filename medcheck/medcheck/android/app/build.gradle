@@ -1,0 +1,60 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // 🔥 Added the Google Services plugin for Firebase sync
+    id "com.google.gms.google-services" 
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.medcheck"
+    compileSdk = flutter.compileSdkVersion
+    
+    // This fixes the NDK mismatch for url_launcher and device_info_plus
+    ndkVersion = "25.1.8937393"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.medcheck"
+        
+        // 🔥 Increased to 23 to support Firebase Auth and Cloud Firestore
+        minSdk = 23 
+        
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // Using debug signing for now as per your original code
+            signingConfig = signingConfigs.debug
+            
+            // Recommended: Add shrinking/obfuscation for production later
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // Import the Firebase BoM (Bill of Materials)
+    implementation platform('com.google.firebase:firebase-bom:33.1.0')
+    
+    // Add the SDKs for the Firebase products you want to use
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+}
